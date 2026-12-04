@@ -1,0 +1,63 @@
+{
+  "name": "@v-coder/storefront",
+  "version": "0.1.0",
+  "description": "V CODER online-store foundation (VC-STD-43): design tokens and the 8 theme palettes as CSS variables and JSON, the brand/accent contrast functions, component CSS with stable sf-* class names, a small framework-free runtime (bottom sheet, stepper, toast, sticky-bar height), the display-font list and subsets, and the theme manifest schema with its validator. No database, no business knowledge, no runtime dependency.",
+  "license": "UNLICENSED",
+  "private": false,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./color": {
+      "types": "./dist/color.d.ts",
+      "default": "./dist/color.js"
+    },
+    "./tokens": {
+      "types": "./dist/tokens.d.ts",
+      "default": "./dist/tokens.js"
+    },
+    "./themes": {
+      "types": "./dist/themes.d.ts",
+      "default": "./dist/themes.js"
+    },
+    "./manifest": {
+      "types": "./dist/manifest.d.ts",
+      "default": "./dist/manifest.js"
+    },
+    "./css-vars": {
+      "types": "./dist/css-vars.d.ts",
+      "default": "./dist/css-vars.js"
+    },
+    "./fonts": {
+      "types": "./dist/fonts.d.ts",
+      "default": "./dist/fonts.js"
+    },
+    "./runtime": {
+      "types": "./dist/runtime/index.d.ts",
+      "default": "./dist/runtime/index.js"
+    },
+    "./tokens.json": "./dist/tokens.json",
+    "./storefront.css": "./dist/css/storefront.css",
+    "./tokens.css": "./dist/css/tokens.css",
+    "./components.css": "./dist/css/components.css",
+    "./browser/storefront.js": "./dist/browser/storefront.iife.js",
+    "./browser/storefront.min.js": "./dist/browser/storefront.iife.min.js",
+    "./fonts/*": "./dist/fonts/*"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": [
+    "*.css"
+  ]
+}

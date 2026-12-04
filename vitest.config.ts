@@ -11,6 +11,8 @@ export default defineConfig({
       '@v-coder/connector-whatsapp': src('connector-whatsapp'),
       '@v-coder/delivery-kit': src('delivery-kit'),
       '@v-coder/foundation': src('foundation'),
+      '@v-coder/storefront/runtime': fileURLToPath(new URL('./packages/storefront/src/runtime/index.ts', import.meta.url)),
+      '@v-coder/storefront': src('storefront'),
     },
   },
   test: {

@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const packs = join(root, 'packs');
 mkdirSync(packs, { recursive: true });
-const ALL = ['kit-core', 'connector-paymob', 'connector-whatsapp', 'delivery-kit', 'foundation'];
+const ALL = ['kit-core', 'connector-paymob', 'connector-whatsapp', 'delivery-kit', 'foundation', 'storefront'];
 // `node scripts/release.mjs foundation` packs only the named packages (a released version is immutable, so a release of one new package
 // must not try to pack the others again). With no names, every package is packed, as before.
 const named = process.argv.slice(2).filter((a) => !a.startsWith('-'));

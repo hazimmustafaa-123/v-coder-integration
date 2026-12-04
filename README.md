@@ -11,6 +11,7 @@ this repository holds what is common to all products so it is written once:
 | `@v-coder/connector-whatsapp` | WhatsApp Business Cloud API: templates, text, signed webhooks, delivery statuses |
 | `@v-coder/delivery-kit` | the neutral delivery-channel contract, Arabic-aware menu mapping, go-live checks, a simulated delivery platform |
 | `@v-coder/foundation` | not an integration: the code every product had copied (cross-product study م-2.1) — `/data-io` (CSV/XLSX/DOCX import and export, Arabic-aware cleaning, column matching), `/web-push` (VAPID + RFC 8291), `/attendance-days` (staff-attendance day rules) |
+| `@v-coder/storefront` | not an integration: the online-store foundation of VC-STD-43 — design tokens and the 8 theme palettes (CSS variables + JSON), brand/accent contrast functions, component CSS with stable `sf-*` classes, a framework-free runtime (bottom sheet, stepper, toast, sticky bar), the display fonts (OFL subsets), the theme manifest schema + validator, and the store quality gate (`packages/storefront/gate`, kit-only). Browser-side code is allowed here (it ships to shoppers' phones), still no runtime dependency |
 
 ## Rules (non-negotiable)
 
@@ -33,6 +34,7 @@ pnpm install --offline     # dev tools only (typescript, vitest); see package.js
 pnpm run build             # tsc, core first
 pnpm test                  # vitest over every package
 node scripts/release.mjs   # build + test + pack into packs/ (refuses to overwrite a released version)
+node packages/storefront/gate/selftest.mjs     # store quality gate self-test (installed Edge; see packages/storefront/README.md)
 node scripts/consumer-matrix.mjs <packs-dir>   # run each product's integration tests against a candidate (docs/release-policy.md)
 ```
 

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>@v-coder/storefront demo</title>
+<!-- Demo of the shared components only (no product code). Works from file:// after `pnpm run build`.
+     Query: ?theme=menu|counter|cafe|soiree|market|hayy|show|atelier &mode=light|dark|auto &lang=ar|en &brand=%23RRGGBB &accent=%23RRGGBB -->
+<link rel="stylesheet" href="../dist/css/storefront.css">
+<style id="faces"></style>
+<style>
+  html, body { margin: 0; }
+  body { background: var(--sf-bg, #fff); }
+  .demo { min-height: 100vh; display: flex; flex-direction: column; }
+  .demo-wrap { width: 100%; max-width: 1080px; margin-inline: auto; padding-inline: var(--sf-pad); display: flex; flex-direction: column; gap: var(--sf-section-gap); padding-bottom: 24px; }
+  .demo-tools { display: flex; flex-wrap: wrap; gap: 8px; padding-block: 12px; border-bottom: 1px solid var(--sf-line); }
+  .demo-tools .sf-field { flex: 1 1 140px; }
+  .demo-head { display: flex; align-items: center; gap: 10px; padding-block: 12px; }
+  .demo-logo { width: 44px; height: 44px; border-radius: var(--sf-radius-control); background: var(--sf-primary); color: var(--sf-on-primary); display: grid; place-items: center; font: var(--sf-display-weight) 22px/1 var(--sf-font-display); flex: none; }
+  .demo-head h1 { flex: 1; min-width: 0; }
+  .demo-head p { color: var(--sf-muted); font-size: var(--sf-fs-sm); }
+  .demo-grid { display: grid; grid-template-columns: 1fr; gap: var(--sf-gap); }
+  @media (min-width: 640px) { .demo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .demo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .sf .demo-item { display: flex; flex-direction: row; gap: 12px; align-items: center; }
+  .demo-item .pic { width: 84px; height: 84px; border-radius: var(--sf-radius-control); background: var(--sf-media); flex: none; }
+  .demo-item .txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .demo-item .txt b { font-size: var(--sf-fs-md); }
+  .demo-item .txt span { color: var(--sf-muted); font-size: var(--sf-fs-sm); }
+  .demo-two { display: grid; grid-template-columns: 1fr; gap: var(--sf-gap); }
+  @media (min-width: 768px) { .demo-two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .demo-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .demo-sec { display: flex; flex-direction: column; gap: var(--sf-gap); }
+  .demo-sec > h2 { font-size: var(--sf-fs-lg); }
+</style>
+</head>
+<body>
+<div id="root" class="sf sf-theme-market sf-light demo">
+  <div class="demo-wrap">
+    <div class="demo-tools" aria-label="demo">
+      <div class="sf-field"><label class="sf-field__label" for="t-theme" data-t="theme"></label><select class="sf-input" id="t-theme"></select></div>
+      <div class="sf-field"><label class="sf-field__label" for="t-mode" data-t="mode"></label>
+        <select class="sf-input" id="t-mode"><option value="light" data-t="light"></option><option value="dark" data-t="dark"></option><option value="auto" data-t="auto"></option></select></div>
+      <div class="sf-field"><label class="sf-field__label" for="t-brand" data-t="brand"></label><input class="sf-input" id="t-brand" type="color" value="#D35F21"></div>
+      <div class="sf-field"><span class="sf-field__label" data-t="language"></span><button class="sf-btn sf-btn--outline" id="t-lang" type="button">English</button></div>
+    </div>
+
+    <header class="demo-head">
+      <div class="demo-logo" aria-hidden="true">ن</div>
+      <div style="flex:1;min-width:0"><h1 data-t="store"></h1><p data-t="promise"></p></div>
+      <button class="sf-icon-btn" type="button" data-t-label="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    </header>
+
+    <nav class="sf-chips" data-t-label="categories">
+      <button class="sf-chip" type="button" aria-pressed="true" data-t="all"></button>
+      <button class="sf-chip" type="button" aria-pressed="false" data-t="c1"></button>
+      <button class="sf-chip" type="button" aria-pressed="false" data-t="c2"></button>
+      <button class="sf-chip" type="button" aria-pressed="false" data-t="c3"></button>
+      <button class="sf-chip" type="button" aria-pressed="false" data-t="c4"></button>
+    </nav>
+
+    <section class="demo-sec" aria-labelledby="h-items">
+      <h2 id="h-items" data-t="popular"></h2>
+      <div class="demo-grid" id="items"></div>
+    </section>
+
+    <section class="demo-two">
+      <div class="sf-box" aria-labelledby="h-sum">
+        <h2 id="h-sum" data-t="summary"></h2>
+        <dl class="sf-summary">
+          <div class="sf-summary__row"><dt data-t="subtotal"></dt><dd><span class="sf-num">245.00</span> <span data-t="cur"></span></dd></div>
+          <div class="sf-summary__row"><dt data-t="delivery"></dt><dd><span class="sf-num">15.00</span> <span data-t="cur"></span></dd></div>
+          <div class="sf-summary__row sf-summary__row--saving"><dt data-t="saving"></dt><dd><span class="sf-num">−20.00</span> <span data-t="cur"></span></dd></div>
+          <div class="sf-summary__row sf-summary__total"><dt data-t="total"></dt><dd><span class="sf-num">240.00</span> <span data-t="cur"></span></dd></div>
+        </dl>
+        <div class="demo-row"><span class="sf-badge sf-badge--brand" data-t="b1"></span><span class="sf-badge sf-badge--accent" data-t="b2"></span><span class="sf-badge sf-badge--ok" data-t="b3"></span><span class="sf-badge sf-badge--warn" data-t="b4"></span><span class="sf-badge sf-badge--bad" data-t="b5"></span></div>
+      </div>
+      <div class="sf-box" aria-labelledby="h-track">
+        <h2 id="h-track" data-t="track"></h2>
+        <ol class="sf-timeline">
+          <li class="sf-timeline__step is-done"><span class="sf-timeline__dot" aria-hidden="true"></span><div class="sf-timeline__body"><b data-t="s1"></b><small class="sf-num">7:40</small></div></li>
+          <li class="sf-timeline__step is-now"><span class="sf-timeline__dot" aria-hidden="true"></span><div class="sf-timeline__body"><b data-t="s2"></b><small data-t="s2d"></small></div></li>
+          <li class="sf-timeline__step is-todo"><span class="sf-timeline__dot" aria-hidden="true"></span><div class="sf-timeline__body"><b data-t="s3"></b></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sf-box" aria-labelledby="h-form">
+      <h2 id="h-form" data-t="checkout"></h2>
+      <div class="sf-field"><label class="sf-field__label" for="f-name" data-t="name"></label><input class="sf-input" id="f-name" autocomplete="name"></div>
+      <div class="sf-field sf-field--error"><label class="sf-field__label" for="f-phone" data-t="phone"></label><input class="sf-input" id="f-phone" inputmode="tel" aria-invalid="true" aria-describedby="f-phone-e" value="010"><span class="sf-field__error" id="f-phone-e" data-t="phoneErr"></span></div>
+      <fieldset style="border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px">
+        <legend class="sf-field__label" data-t="pay"></legend>
+        <label class="sf-radio"><input type="radio" name="pay" checked><span class="sf-radio__dot"></span><span class="sf-radio__text"><b data-t="cash"></b><small data-t="cashD"></small></span></label>
+        <label class="sf-radio"><input type="radio" name="pay"><span class="sf-radio__dot"></span><span class="sf-radio__text"><b data-t="card"></b><small data-t="cardD"></small></span></label>
+      </fieldset>
+      <div class="demo-row"><span class="sf-skeleton" style="width:120px;height:16px"></span><span class="sf-skeleton" style="width:80px;height:16px"></span></div>
+      <div class="demo-row"><button class="sf-btn" type="button" data-sf-open="sheet" data-t="details"></button><button class="sf-btn sf-btn--secondary" type="button" data-t="secondary"></button><button class="sf-btn sf-btn--ghost" type="button" data-t="ghost"></button><button class="sf-btn" type="button" disabled data-t="disabled"></button></div>
+    </section>
+  </div>
+
+  <div class="sf-dock" data-sf-sticky>
+    <a class="sf-cartbar" href="#cart"><span class="sf-cartbar__count sf-num" id="count">2</span><span class="sf-cartbar__label" data-t="viewCart"></span><span class="sf-cartbar__total"><span class="sf-num">240.00</span> <span data-t="cur"></span></span></a>
+    <nav class="sf-tabbar sf-tabbar--mobile" data-t-label="main">
+      <a class="sf-tabbar__item" href="#home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg><span data-t="home"></span></a>
+      <a class="sf-tabbar__item" href="#search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span data-t="search"></span></a>
+      <a class="sf-tabbar__item" href="#orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12v18l-6-3-6 3z"/></svg><span data-t="orders"></span></a>
+      <a class="sf-tabbar__item" href="#account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span data-t="account"></span></a>
+    </nav>
+  </div>
+
+  <div class="sf-sheet-backdrop" hidden></div>
+  <div class="sf-sheet" id="sheet" role="dialog" aria-labelledby="sheet-t" hidden>
+    <div class="sf-sheet__grab" aria-hidden="true"></div>
+    <div class="sf-sheet__head"><h2 id="sheet-t" data-t="i1"></h2><button class="sf-icon-btn" type="button" data-sf-close data-t-label="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="sf-sheet__body">
+      <div style="aspect-ratio:4/3;background:var(--sf-media);border-radius:var(--sf-radius-card)"></div>
+      <p class="sf-muted" data-t="i1d"></p>
+      <div class="sf-price"><span class="sf-price__now">85.00</span><span class="sf-price__cur" data-t="cur"></span><span class="sf-price__was">100.00</span></div>
+    </div>
+    <div class="sf-sheet__foot demo-row" style="flex-wrap:nowrap">
+      <div class="sf-stepper" data-sf-stepper data-min="1" data-max="20" data-value="1"><button type="button" data-sf-dec data-t-label="less">−</button><output data-sf-value></output><button type="button" data-sf-inc data-t-label="more">+</button></div>
+      <button class="sf-btn sf-btn--block" type="button" data-sf-close data-t="addToCart"></button>
+    </div>
+  </div>
+</div>
+
+<script src="../dist/browser/storefront-tools.iife.js"></script>
+<script src="../dist/browser/storefront.iife.js"></script>
+<script>
+(function () {
+  var T = VCStorefrontTools, R = VCStorefront;
+  var S = {
+    ar: { theme: 'الشكل', mode: 'الوضع', light: 'فاتح', dark: 'غامق', auto: 'حسب الموبايل', brand: 'لون المحل', language: 'اللغة', store: 'ماركت الندى', promise: 'توصيل خلال 45 دقيقة · مفتوح', search: 'بحث',
+      categories: 'الأقسام', all: 'الكل', c1: 'خضار وفاكهة', c2: 'ألبان', c3: 'مخبوزات', c4: 'مشروبات', popular: 'الأكتر طلبًا', summary: 'ملخص الطلب', subtotal: 'المجموع', delivery: 'التوصيل', saving: 'وفّرت', total: 'الإجمالي', cur: 'ج.م',
+      b1: 'جديد', b2: 'عرض', b3: 'متوفر', b4: 'آخر 3', b5: 'خلصان', track: 'تتبع الطلب', s1: 'استلمنا طلبك', s2: 'بيتجهز', s2d: 'جاهز خلال 15 دقيقة', s3: 'في الطريق', checkout: 'بيانات الطلب', name: 'الاسم', phone: 'الموبايل',
+      phoneErr: 'الرقم ناقص: 11 رقم', pay: 'طريقة الدفع', cash: 'كاش عند الاستلام', cashD: 'جهّز فكة لو تقدر', card: 'كارت', cardD: 'فيزا أو ميزة', details: 'تفاصيل الصنف', secondary: 'زرار تاني', ghost: 'رابط', disabled: 'مقفول',
+      viewCart: 'اعرض السلة', home: 'الرئيسية', orders: 'طلباتي', account: 'حسابي', close: 'إغلاق', less: 'أقل', more: 'أكتر', addToCart: 'أضف للسلة', added: 'اتضاف للسلة', undo: 'تراجع', main: 'التنقل',
+      i1: 'جبنة رومي قديمة', i1d: 'ربع كيلو، مقطّعة شرايح. السعر للربع.', i2: 'لبن كامل الدسم', i2d: '1 لتر', i3: 'عيش فينو', i3d: '5 قطع', i4: 'طماطم', i4d: 'بالكيلو', add: 'أضف' },
+    en: { theme: 'Theme', mode: 'Mode', light: 'Light', dark: 'Dark', auto: 'Follow phone', brand: 'Shop colour', language: 'Language', store: 'El Nada Market', promise: 'Delivery in 45 min · Open', search: 'Search',
+      categories: 'Categories', all: 'All', c1: 'Fruit & veg', c2: 'Dairy', c3: 'Bakery', c4: 'Drinks', popular: 'Most ordered', summary: 'Order summary', subtotal: 'Subtotal', delivery: 'Delivery', saving: 'You saved', total: 'Total', cur: 'EGP',
+      b1: 'New', b2: 'Offer', b3: 'In stock', b4: 'Last 3', b5: 'Sold out', track: 'Track order', s1: 'Order received', s2: 'Being prepared', s2d: 'Ready in 15 min', s3: 'On the way', checkout: 'Your details', name: 'Name', phone: 'Mobile',
+      phoneErr: 'Number too short: 11 digits', pay: 'Payment', cash: 'Cash on delivery', cashD: 'Small change helps', card: 'Card', cardD: 'Visa or Meeza', details: 'Item details', secondary: 'Secondary', ghost: 'Link', disabled: 'Disabled',
+      viewCart: 'View cart', home: 'Home', orders: 'Orders', account: 'Account', close: 'Close', less: 'Less', more: 'More', addToCart: 'Add to cart', added: 'Added to cart', undo: 'Undo', main: 'Main',
+      i1: 'Aged Roumy cheese', i1d: 'Quarter kilo, sliced. Price per quarter.', i2: 'Full-cream milk', i2d: '1 litre', i3: 'Fino bread', i3d: '5 pieces', i4: 'Tomatoes', i4d: 'Per kilo', add: 'Add' }
+  };
+  var q = new URLSearchParams(location.search);
+  var state = { theme: q.get('theme') || 'market', mode: q.get('mode') || '', lang: q.get('lang') === 'en' ? 'en' : 'ar', brand: q.get('brand') || '', accent: q.get('accent') || '' };
+  var root = document.getElementById('root');
+
+  var sel = document.getElementById('t-theme');
+  T.THEMES.forEach(function (t) { var o = document.createElement('option'); o.value = t.id; sel.appendChild(o); });
+
+  function items() {
+    var s = S[state.lang], box = document.getElementById('items'); box.innerHTML = '';
+    [['i1', 'i1d', '85.00', '100.00'], ['i2', 'i2d', '38.50'], ['i3', 'i3d', '12.00'], ['i4', 'i4d', '22.00']].forEach(function (it, i) {
+      var d = document.createElement('div'); d.className = 'sf-box demo-item';
+      d.innerHTML = '<div class="pic" aria-hidden="true"></div><div class="txt"><b>' + s[it[0]] + '</b><span>' + s[it[1]] + '</span>' +
+        '<span class="sf-price' + (it[3] ? ' sf-price--offer' : '') + '"><span class="sf-price__now">' + it[2] + '</span><span class="sf-price__cur">' + s.cur + '</span>' + (it[3] ? '<span class="sf-price__was">' + it[3] + '</span>' : '') + '</span></div>' +
+        (i === 1 ? '<div class="sf-stepper" data-sf-stepper data-min="0" data-max="9" data-value="1"><button type="button" data-sf-dec aria-label="' + s.less + '">−</button><output data-sf-value></output><button type="button" data-sf-inc aria-label="' + s.more + '">+</button></div>'
+                 : '<button class="sf-add" type="button" aria-label="' + s.add + ' ' + s[it[0]] + '">+</button>');
+      box.appendChild(d);
+    });
+    box.querySelectorAll('.sf-add').forEach(function (b) {
+      b.addEventListener('click', function () { var c = document.getElementById('count'); c.textContent = String(+c.textContent + 1);
+        R.toast(S[state.lang].added, { actionLabel: S[state.lang].undo, onAction: function () { c.textContent = String(+c.textContent - 1); } }); });
+    });
+  }
+
+  function apply() {
+    var t = T.getTheme(state.theme) || T.MARKET, mode = state.mode || t.defaultMode, s = S[state.lang];
+    root.className = T.rootClass(t, mode) + ' demo';
+    root.setAttribute('style', T.brandStyle(t, { brand: state.brand || null, accent: state.accent || null }));
+    document.documentElement.lang = state.lang; document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+    document.getElementById('faces').textContent = T.fontFaceCss('../dist/fonts/', t.displayFont);
+    document.querySelectorAll('[data-t]').forEach(function (e) { e.textContent = s[e.getAttribute('data-t')]; });
+    document.querySelectorAll('[data-t-label]').forEach(function (e) { e.setAttribute('aria-label', s[e.getAttribute('data-t-label')]); });
+    Array.prototype.forEach.call(sel.options, function (o) { var th = T.getTheme(o.value); o.textContent = th.name[state.lang] + ' · ' + (th.product === 'v-sufra' ? 'V-SUFRA' : 'V-MART'); });
+    sel.value = t.id; document.getElementById('t-mode').value = mode;
+    document.getElementById('t-brand').value = state.brand || T.resolveColors(t, 'light').primary.toLowerCase();
+    document.getElementById('t-lang').textContent = state.lang === 'ar' ? 'English' : 'العربية';
+    items();
+    R.autoInit(root);
+  }
+  sel.addEventListener('change', function () { state.theme = sel.value; state.brand = ''; state.mode = ''; apply(); });
+  document.getElementById('t-mode').addEventListener('change', function (e) { state.mode = e.target.value; apply(); });
+  document.getElementById('t-brand').addEventListener('change', function (e) { state.brand = e.target.value; apply(); });
+  document.getElementById('t-lang').addEventListener('click', function () { state.lang = state.lang === 'ar' ? 'en' : 'ar'; apply(); });
+  document.querySelectorAll('.sf-chips .sf-chip').forEach(function (c) { c.addEventListener('click', function () {
+    document.querySelectorAll('.sf-chips .sf-chip').forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); }); }); });
+  apply();
+})();
+</script>
+</body>
+</html>

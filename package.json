@@ -14,7 +14,21 @@
     "release": "node scripts/release.mjs"
   },
   "devDependencies": {
+    "@fontsource/amiri": "5.1.0",
+    "@fontsource/baloo-bhaijaan-2": "5.1.0",
+    "@fontsource/cairo": "5.1.0",
+    "@fontsource/el-messiri": "5.1.0",
+    "@fontsource/ibm-plex-sans-arabic": "5.1.0",
+    "@fontsource/lemonada": "5.1.0",
+    "@fontsource/noto-kufi-arabic": "5.1.0",
+    "@fontsource/readex-pro": "5.1.0",
+    "@fontsource/rubik": "5.1.0",
     "@types/node": "22.20.1",
+    "axe-core": "4.10.2",
+    "esbuild": "0.21.5",
+    "happy-dom": "15.11.7",
+    "playwright-core": "1.48.2",
+    "subset-font": "2.4.0",
     "typescript": "5.9.3",
     "vitest": "3.2.7"
   },
