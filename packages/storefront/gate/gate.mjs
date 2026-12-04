@@ -92,7 +92,9 @@ export async function runGate(opts) {
   try {
     for (const url of opts.urls) {
       for (const size of sizes) {
-        const ctx = await browser.newContext({ viewport: { width: size.width, height: size.height }, deviceScaleFactor: 1, isMobile: size.mobile, hasTouch: size.mobile });
+        // bypassCSP: axe-core is injected as an inline script; a store page under a strict policy (script-src 'self', as V-MART's) refused it and the 390x844 runs failed.
+        // Only the checking contexts bypass the policy; the speed measurement below loads the page under its real policy.
+        const ctx = await browser.newContext({ viewport: { width: size.width, height: size.height }, deviceScaleFactor: 1, isMobile: size.mobile, hasTouch: size.mobile, bypassCSP: true });
         await ctx.addInitScript({ content: checks });
         const page = await ctx.newPage();
         for (const mode of opts.modes) {
