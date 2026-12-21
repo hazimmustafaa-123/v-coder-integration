@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const tsc = createRequire(join(root, 'package.json')).resolve('typescript/bin/tsc');
 const check = process.argv.includes('--check');
-const order = ['kit-core', 'connector-paymob', 'connector-whatsapp', 'delivery-kit', 'foundation', 'storefront'];
+const order = ['kit-core', 'connector-paymob', 'connector-whatsapp', 'delivery-kit', 'foundation', 'storefront', 'design-tokens'];
 const after = { storefront: join(root, 'packages', 'storefront', 'scripts', 'build-assets.mjs') };
 
 for (const pkg of order) {

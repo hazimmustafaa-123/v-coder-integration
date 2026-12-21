@@ -1,0 +1,26 @@
+{
+  "name": "@v-coder/design-tokens",
+  "version": "0.1.0",
+  "description": "V CODER design tokens (VCS-12, VC-STD-13): the shared token names as types (each product gives its own light and dark values), the operational status colours with shared values, the old-name alias map, CSS and DTCG 2025.10 generators, and the checks products run in their own tests (contrast, plain hex, drift, Chromium 108, a shop's own colour). No brand values, no database, no business knowledge, no runtime dependency.",
+  "license": "UNLICENSED",
+  "private": false,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": false
+}

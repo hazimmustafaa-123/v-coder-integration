@@ -12,6 +12,7 @@ this repository holds what is common to all products so it is written once:
 | `@v-coder/delivery-kit` | the neutral delivery-channel contract, Arabic-aware menu mapping, go-live checks, a simulated delivery platform |
 | `@v-coder/foundation` | not an integration: the code every product had copied (cross-product study م-2.1) — `/data-io` (CSV/XLSX/DOCX import and export, Arabic-aware cleaning, column matching), `/web-push` (VAPID + RFC 8291), `/attendance-days` (staff-attendance day rules) |
 | `@v-coder/storefront` | not an integration: the online-store foundation of VC-STD-43 — design tokens and the 8 theme palettes (CSS variables + JSON), brand/accent contrast functions, component CSS with stable `sf-*` classes, a framework-free runtime (bottom sheet, stepper, toast, sticky bar), the display fonts (OFL subsets), the theme manifest schema + validator, and the store quality gate (`packages/storefront/gate`, kit-only). Browser-side code is allowed here (it ships to shoppers' phones), still no runtime dependency |
+| `@v-coder/design-tokens` | not an integration: the shared token layer of VCS-12 / VC-STD-13 — the token names as types (each product keeps its own values), the operational status colours with shared values (light + dark, AA), the old-name alias map, CSS and DTCG 2025.10 generators, and the checks products run in their tests (contrast, plain hex, drift, Chromium 108, a shop's own colour). No brand values |
 
 ## Rules (non-negotiable)
 

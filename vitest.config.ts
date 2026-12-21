@@ -13,6 +13,7 @@ export default defineConfig({
       '@v-coder/foundation': src('foundation'),
       '@v-coder/storefront/runtime': fileURLToPath(new URL('./packages/storefront/src/runtime/index.ts', import.meta.url)),
       '@v-coder/storefront': src('storefront'),
+      '@v-coder/design-tokens': src('design-tokens'),
     },
   },
   test: {
