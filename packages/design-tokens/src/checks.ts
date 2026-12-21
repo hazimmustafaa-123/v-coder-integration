@@ -1,7 +1,7 @@
 // The checks a product runs in its own tests (VCS-12 R2, R7; VC-STD-13). Each returns { ok, errors } and never throws on bad input,
 // so a test can print every problem at once: `expect(checkContrast(tokens).errors).toEqual([])`.
 
-import { contrast, isPlainHex } from './color.js';
+import { contrast, isOverlayColor, isPlainHex } from './color.js';
 import { normaliseText } from './internal.js';
 import { STATUS_NAMES } from './names.js';
 import type { CheckResult } from './result.js';
@@ -73,14 +73,21 @@ export function checkContrast(src: TokenSource, opts: ContrastOptions = {}): Con
   return { ok: errors.length === 0, errors, pairs };
 }
 
-/** Every colour token (base, status, identity; light and dark) is a plain `#rrggbb`: no names, no short hex, no alpha, no functions. */
+/**
+ * Every colour token (base, status, identity; light and dark) is a plain `#rrggbb`: no names, no short hex, no alpha, no functions.
+ * The one exception is `overlay`, which may also be `rgba(r, g, b, a)` (see `isOverlayColor`).
+ */
 export function checkHex(src: TokenSource): CheckResult {
   const problems = sourceProblems(src);
   if (problems.length) return { ok: false, errors: problems };
   const r = resolveTokens(src);
   const errors: string[] = [];
   for (const theme of ['light', 'dark'] as const)
-    for (const [k, v] of Object.entries(r.colors[theme])) if (!isPlainHex(v)) errors.push(`${theme}.${k}: ${JSON.stringify(v)} is not a plain #rrggbb`);
+    for (const [k, v] of Object.entries(r.colors[theme])) {
+      if (k === 'overlay') {
+        if (!isOverlayColor(v)) errors.push(`${theme}.${k}: ${JSON.stringify(v)} is not a plain #rrggbb or rgba(r, g, b, a)`);
+      } else if (!isPlainHex(v)) errors.push(`${theme}.${k}: ${JSON.stringify(v)} is not a plain #rrggbb`);
+    }
   return { ok: errors.length === 0, errors };
 }
 
@@ -113,13 +120,16 @@ const CHROMIUM_108_REFUSED: Array<[RegExp, string]> = [
   [/\blch\(/i, 'lch() (Chromium 111)'],
   [/\blab\(/i, 'lab() (Chromium 111)'],
   [/\bcolor-mix\(/i, 'color-mix() (Chromium 111)'],
+  [/\blight-dark\(/i, 'light-dark() (Chromium 123)'],
   [/\bcolor\(\s*(display-p3|srgb|srgb-linear|a98-rgb|prophoto-rgb|rec2020|xyz)/i, 'color() with a colour space (Chromium 111)'],
   [/\b(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(\s*from\s/i, 'relative colour syntax "from" (Chromium 119)'],
   [/@container\s+style\(/i, '@container style() (Chromium 111)'],
 ];
 
 /**
- * Refuses CSS an installed program cannot render (VCS-12 R7: Electron 22 = Chromium 108). Comments are ignored. Run it on the generated
+ * Refuses the colour and theming CSS an installed program cannot render (VCS-12 R7: Electron 22 = Chromium 108): newer colour
+ * functions, relative colours, light-dark(), style queries. It is not a full CSS compatibility check (nesting, for one, is not
+ * detected). Comments are ignored. Run it on the generated
  * tokens file and on every renderer bundle of an installed program.
  */
 export function checkChromium108Css(cssText: string): CheckResult {

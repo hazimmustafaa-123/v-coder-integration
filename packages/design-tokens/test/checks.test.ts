@@ -6,11 +6,13 @@ import {
   checkDrift,
   checkHex,
   contrast,
+  isOverlayColor,
   isPlainHex,
   luminance,
   parseHex,
   standardPairs,
   toCss,
+  toDtcg,
 } from '@v-coder/design-tokens';
 import { SOURCE, withColors } from './fixture.js';
 
@@ -67,13 +69,13 @@ describe('checkHex', () => {
   });
   it('fails names, short hex, alpha, functions — in base and identity', () => {
     const r = checkHex({
-      ...withColors({ overlay: 'rgba(0,0,0,.5)', ink: '#111' }, { line: 'oklch(0.3 0 0)', bg: '#0F111480' }),
+      ...withColors({ overlay: 'rgb(0 0 0 / 50%)', ink: '#111' }, { line: 'oklch(0.3 0 0)', bg: '#0F111480' }),
       identity: { light: { 'brand-accent': 'gold' }, dark: { 'brand-accent': '#E0B350' } },
     });
     expect(r.ok).toBe(false);
     expect(r.errors).toEqual([
       'light.ink: "#111" is not a plain #rrggbb',
-      'light.overlay: "rgba(0,0,0,.5)" is not a plain #rrggbb',
+      'light.overlay: "rgb(0 0 0 / 50%)" is not a plain #rrggbb or rgba(r, g, b, a)',
       'light.brand-accent: "gold" is not a plain #rrggbb',
       'dark.bg: "#0F111480" is not a plain #rrggbb',
       'dark.line: "oklch(0.3 0 0)" is not a plain #rrggbb',
@@ -102,6 +104,22 @@ describe('checkDrift', () => {
   });
 });
 
+describe('overlay may be translucent (the only such token)', () => {
+  it('accepts rgba(r, g, b, a) for overlay in checkHex, toCss and toDtcg', () => {
+    const src = withColors({ overlay: 'rgba(15, 23, 22, 0.55)' }, { overlay: 'rgba(0, 0, 0, .7)' });
+    expect(checkHex(src)).toEqual({ ok: true, errors: [] });
+    expect(toCss(src)).toContain('--overlay: rgba(15, 23, 22, 0.55);');
+    expect(checkChromium108Css(toCss(src)).ok).toBe(true);
+    const light = (toDtcg(src).light as any).color.overlay.$value;
+    expect(light.alpha).toBe(0.55);
+    expect(light.hex).toBe('#0f1716');
+  });
+  it('still refuses rgba on any other token, and a malformed overlay', () => {
+    expect(checkHex(withColors({ surface: 'rgba(0, 0, 0, 0.5)' }, {})).ok).toBe(false);
+    for (const bad of ['rgba(300, 0, 0, 0.5)', 'rgba(0, 0, 0, 1.5)', 'hsla(0, 0%, 0%, 0.5)', 'black']) expect(isOverlayColor(bad), bad).toBe(false);
+  });
+});
+
 describe('checkChromium108Css', () => {
   it('passes plain CSS and ignores comments', () => {
     expect(checkChromium108Css(':root { --a: #112233; --b: rgba(0, 0, 0, .5); }\n/* no oklch( here, nor color-mix( */\n.x { color: var(--a); }').ok).toBe(true);
@@ -113,6 +131,7 @@ describe('checkChromium108Css', () => {
     ['.a { color: hsl(from #ff0000 h s l); }', 'relative colour syntax'],
     ['@container style(--dense: 1) { .a { gap: 0; } }', '@container style()'],
     ['.a { color: lab(50% 40 59); }', 'lab()'],
+    ['.a { color: light-dark(#000000, #ffffff); }', 'light-dark()'],
     ['.a { color: color(display-p3 1 0 0); }', 'color() with a colour space'],
   ])('refuses %s', (css, what) => {
     const r = checkChromium108Css(`:root {}\n${css}`);

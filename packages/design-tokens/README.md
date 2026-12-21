@@ -52,7 +52,7 @@ the step colour-neutral, and fix the colour later as its own owner-visible chang
 ## The Chromium 108 rule (installed programs)
 The cashier, reception and till programs run Electron 22 = Chromium 108 (they must keep working on Windows 7). Renderer CSS may not use
 `oklch()`, `oklab()`, `lab()`, `lch()`, `color-mix()`, `color(display-p3 …)`, relative colour syntax (`rgb(from …)`) or
-`@container style()`. That is why every token value is a plain `#rrggbb`, and why installed-program builds run
+`@container style()`. That is why every token value is a plain `#rrggbb` (only `overlay`, the dimming layer, may also be `rgba(r, g, b, a)`), and why installed-program builds run
 `checkChromium108Css` over every CSS bundle, not only the tokens file (VCS-12 R7).
 
 ## Work on it

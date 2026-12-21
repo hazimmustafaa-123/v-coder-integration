@@ -33,3 +33,16 @@ export function contrast(a: Rgb | string, b: Rgb | string): number {
   const y = luminance(b);
   return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
 }
+
+const OVERLAY_RGBA = /^rgba\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(0|1|0?\.\d+)\s*\)$/;
+
+/**
+ * The one token that may be translucent: `overlay` (the dimming layer behind a dialog or sheet) is a plain `#rrggbb` or a legacy
+ * `rgba(r, g, b, a)` with comma syntax (Chromium 108 safe). An opaque overlay would hide the page instead of dimming it.
+ */
+export function isOverlayColor(value: unknown): value is string {
+  if (isPlainHex(value)) return true;
+  if (typeof value !== 'string') return false;
+  const m = OVERLAY_RGBA.exec(value.trim());
+  return !!m && [m[1], m[2], m[3]].every((x) => Number(x) <= 255);
+}

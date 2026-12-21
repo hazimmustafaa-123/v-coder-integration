@@ -37,7 +37,7 @@ export { toCss } from './css.js';
 export type { CssOptions } from './css.js';
 export { toDtcg, dtcgColor, dtcgDimension, dtcgDuration, dtcgShadow } from './dtcg.js';
 export type { DtcgColor, DtcgDimension, DtcgDuration, DtcgShadow, DtcgToken, DtcgGroup } from './dtcg.js';
-export { contrast, luminance, parseHex, isPlainHex } from './color.js';
+export { contrast, luminance, parseHex, isPlainHex, isOverlayColor } from './color.js';
 export type { Rgb } from './color.js';
 export { AA, standardPairs, checkContrast, checkHex, checkDrift, checkChromium108Css, checkCustomerPrimary } from './checks.js';
 export type { ContrastPair, ContrastResult, ContrastOptions, CustomerPrimaryResult } from './checks.js';

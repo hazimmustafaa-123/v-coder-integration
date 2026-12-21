@@ -9,3 +9,6 @@ First release (VCS-12 «Design and experience», stage 7 of the standards plan; 
 - Alias map (old name → standard name) with `checkAliases` and `checkAliasValues` (a renaming never changes a value).
 - Generators: `toCss` (light + dark custom properties, aliases, prefix) and `toDtcg` (Design Tokens Community Group 2025.10).
 - Checks for products' tests: `contrast`, `checkContrast`, `checkHex`, `checkDrift`, `checkChromium108Css`, `checkCustomerPrimary`.
+- Review fix (same day, before any use): `overlay` may be `rgba(r, g, b, a)` as well as `#rrggbb` (an opaque overlay hides the page; V-SUFRA's
+  is translucent today), in `checkHex`, `toCss` and `toDtcg`; `isOverlayColor` exported. `checkChromium108Css` also refuses `light-dark()`
+  and says plainly that it covers colour and theming syntax only, not all CSS.
